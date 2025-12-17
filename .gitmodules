@@ -1,9 +1,0 @@
-[submodule "camala"]
-	path = camala
-	url = https://github.com/shimpe/camala.git
-[submodule "coldtype"]
-	path = coldtype
-	url = https://github.com/coldtype/coldtype.git
-[submodule "video-analyzer"]
-	path = video-analyzer
-	url = https://github.com/byjlw/video-analyzer.git
