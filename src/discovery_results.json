@@ -1,0 +1,66 @@
+{
+  "creators": {
+    "youtube": [
+      {
+        "name": "Ranking Funny video",
+        "handle": "Ranking Funny video",
+        "platform": "youtube",
+        "followers": null,
+        "description": "Welcome to Ranking Funny video Where we rank the funniest videos Subscribe for more hilarious content.",
+        "profile_url": "https://www.youtube.com/@Ranking%20Funny%20video"
+      },
+      {
+        "name": "Funniest Moments",
+        "handle": "Funniest Moments",
+        "platform": "youtube",
+        "followers": "1 subscribers",
+        "description": "Welcome to Funniest Moments Where we rank the funniest videos Subscribe for more hilarious content.",
+        "profile_url": "https://www.youtube.com/@Funniest%20Moments"
+      },
+      {
+        "name": "Ranking.Videos",
+        "handle": "Ranking.Videos",
+        "platform": "youtube",
+        "followers": null,
+        "description": "Just funny channel with ranking videos and funny fact Please subscribe.",
+        "profile_url": "https://www.youtube.com/@Ranking.Videos"
+      }
+    ],
+    "instagram": [
+      {
+        "name": "Ranking Funny video",
+        "handle": "@Ranking Funny video",
+        "platform": "instagram",
+        "followers": null,
+        "description": null,
+        "profile_url": "https://www.instagram.com/Ranking Funny video/"
+      },
+      {
+        "name": "Funniest Moments",
+        "handle": "@Funniest Moments",
+        "platform": "instagram",
+        "followers": null,
+        "description": null,
+        "profile_url": "https://www.instagram.com/Funniest Moments/"
+      },
+      {
+        "name": "Ranking.Videos",
+        "handle": "@Ranking.Videos",
+        "platform": "instagram",
+        "followers": null,
+        "description": null,
+        "profile_url": "https://www.instagram.com/Ranking.Videos/"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "title": "The Pet Collective",
+      "views": "5.3M views",
+      "channel": "Unknown",
+      "platform": "youtube",
+      "uploaded": "1 year ago",
+      "url": ""
+    }
+  ]
+}

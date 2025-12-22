@@ -1,0 +1,22 @@
+{
+  "youtube": [
+    {
+      "name": "MrPurifiedWater",
+      "handle": "@MrPurifiedWater",
+      "platform": "youtube",
+      "followers": "1.05M subscribers",
+      "description": "We always combined MULTIPLE different EDITED clips together to create ONE transformative ranking video. We don't upload ... ",
+      "profile_url": "https://www.youtube.com/@MrPurifiedWater"
+    }
+  ],
+  "instagram": [
+    {
+      "name": "MrPurifiedWater",
+      "handle": "@MrPurifiedWater",
+      "platform": "instagram",
+      "followers": null,
+      "description": null,
+      "profile_url": "https://www.instagram.com/MrPurifiedWater/"
+    }
+  ]
+}
