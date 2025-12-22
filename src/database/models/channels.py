@@ -59,6 +59,28 @@ def get(channel_id: str) -> Optional[Dict[str, Any]]:
         return dict(row) if row else None
 
 
+def get_by_handle(handle: str) -> Optional[Dict[str, Any]]:
+    """
+    Get a channel by handle (@username).
+    Searches the custom_url field in database.
+    Returns None if not found (no API call made).
+    """
+    # Normalize handle
+    handle_clean = handle.lstrip("@").lower()
+    
+    conn_mgr = get_connection()
+    
+    with conn_mgr.get_connection() as conn:
+        cursor = conn.cursor()
+        # custom_url is stored as @handle format
+        cursor.execute(
+            "SELECT * FROM channels WHERE LOWER(custom_url) = ? OR LOWER(custom_url) = ?",
+            (f"@{handle_clean}", handle_clean)
+        )
+        row = cursor.fetchone()
+        return dict(row) if row else None
+
+
 def exists(channel_id: str) -> bool:
     """Check if a channel exists."""
     return get(channel_id) is not None
@@ -177,6 +199,17 @@ def get_without_analysis(limit: int = 50) -> List[Dict[str, Any]]:
 def link_to_creator(channel_id: str, creator_id: int) -> bool:
     """Link a channel to a creator."""
     return update(channel_id, creator_id=creator_id)
+
+
+def set_top_video(channel_id: str, video_id: str) -> bool:
+    """Link a channel to its top performing video."""
+    return update(channel_id, top_video_id=video_id)
+
+
+def get_top_video_id(channel_id: str) -> Optional[str]:
+    """Get the top video ID for a channel."""
+    channel = get(channel_id)
+    return channel.get("top_video_id") if channel else None
 
 
 def delete(channel_id: str) -> bool:

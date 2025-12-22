@@ -269,6 +269,38 @@ def get_long_form(limit: int = 50, min_views: int = 0) -> List[Dict[str, Any]]:
     return get_top(limit=limit, min_views=min_views, shorts_only=False)
 
 
+def set_local_file(video_id: str, file_id: str) -> bool:
+    """Set the local file ID for a downloaded video."""
+    return update(video_id, local_file_id=file_id)
+
+
+def get_local_file(video_id: str) -> Optional[str]:
+    """Get the local file ID for a video."""
+    video = get(video_id)
+    return video.get("local_file_id") if video else None
+
+
+def get_without_local_file(limit: int = 50, shorts_only: bool = None) -> List[Dict[str, Any]]:
+    """Get videos that haven't been downloaded yet."""
+    conn_mgr = get_connection()
+    
+    with conn_mgr.get_connection() as conn:
+        cursor = conn.cursor()
+        
+        query = "SELECT * FROM videos WHERE local_file_id IS NULL"
+        params = []
+        
+        if shorts_only is not None:
+            query += " AND is_short = ?"
+            params.append(shorts_only)
+        
+        query += " ORDER BY view_count DESC LIMIT ?"
+        params.append(limit)
+        
+        cursor.execute(query, params)
+        return [dict(row) for row in cursor.fetchall()]
+
+
 def delete(video_id: str) -> bool:
     """Delete a video and all its comments (cascade)."""
     conn_mgr = get_connection()

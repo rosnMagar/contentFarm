@@ -30,6 +30,9 @@ CREATE TABLE IF NOT EXISTS channels (
     thumbnail_url TEXT,
     country TEXT,
     
+    -- Top video reference
+    top_video_id TEXT,
+    
     -- LLM Analysis fields
     analysis TEXT,  -- JSON: content style, posting frequency, niche, etc.
     analysis_date TIMESTAMP,
@@ -41,7 +44,8 @@ CREATE TABLE IF NOT EXISTS channels (
     
     -- Relations
     creator_id INTEGER,
-    FOREIGN KEY (creator_id) REFERENCES creators(id) ON DELETE SET NULL
+    FOREIGN KEY (creator_id) REFERENCES creators(id) ON DELETE SET NULL,
+    FOREIGN KEY (top_video_id) REFERENCES videos(video_id) ON DELETE SET NULL
 );
 
 -- ================================================================
@@ -67,6 +71,9 @@ CREATE TABLE IF NOT EXISTS videos (
     tags TEXT,  -- JSON array
     category_id TEXT,
     is_short BOOLEAN DEFAULT FALSE,
+    
+    -- Local file (downloaded video)
+    local_file_id TEXT,  -- UUID filename (e.g., "abc123.mp4")
     
     -- LLM Analysis fields
     analysis TEXT,  -- JSON: hook analysis, content breakdown, etc.
